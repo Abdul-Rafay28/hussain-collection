@@ -1,0 +1,453 @@
+.karigar-slip-page {
+  min-width: 320px;
+  min-height: 100vh;
+  padding: 1.25rem;
+  color: #151515;
+  background: #ececea;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.karigar-slip-toolbar {
+  display: flex;
+  width: min(100%, 210mm);
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin: 0 auto 0.85rem;
+}
+
+.karigar-slip-toolbar .karigar-slip-toolbar__print {
+  color: #fff;
+  background: #a95017;
+}
+
+.karigar-slip-toolbar .karigar-slip-toolbar__print:hover {
+  background: #e85e09;
+}
+
+.karigar-slip-toolbar button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid #9e5b27;
+  border-radius: 0.35rem;
+  color: #2a1a10;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.karigar-slip-toolbar button:hover {
+  background: #a95017;
+  transform: translateY(-1px);
+  color: white;
+}
+
+
+
+.karigar-slip-sheet {
+  position: relative;
+  isolation: isolate;
+  width: 210mm;
+  min-height: 328mm;
+  margin: 0 auto;
+  padding: 8mm 10mm 7mm;
+  overflow: hidden;
+  border: 0.35mm solid #181818;
+  color: #151515;
+  background: #fff;
+  box-shadow: 0 1.3rem 3rem rgba(0, 0, 0, 0.16);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.karigar-slip-sheet::before {
+  position: absolute;
+  inset: 1.4mm;
+  z-index: 3;
+  border: 0.18mm solid rgba(20, 20, 20, 0.62);
+  content: "";
+  pointer-events: none;
+}
+
+.karigar-slip-sheet > :not(.karigar-slip-watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+.karigar-slip-watermark {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  z-index: 0;
+  display: block;
+  width: 210mm;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.karigar-slip-header {
+  display: grid;
+  grid-template-columns: 32mm auto;
+  align-items: center;
+  justify-content: center;
+  gap: 3mm;
+  min-height: 39mm;
+  padding: 0;
+  border-bottom: 0.25mm solid #171717;
+}
+
+.karigar-slip-header__logo {
+  display: grid;
+  width: 32mm;
+  height: 34mm;
+  place-items: center;
+}
+
+.karigar-slip-header__logo img {
+  display: block;
+  width: 29mm;
+  height: 33mm;
+  object-fit: contain;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  image-rendering: auto;
+  transform: scale(2.7);
+  transform-origin: center;
+}
+
+.karigar-slip-header__brand {
+  min-width: 0;
+  text-align: center;
+}
+
+.karigar-slip-header__brand p {
+  position: relative;
+  bottom: 20px;
+  color: rgb(71, 69, 69);
+  font-weight: 500;
+  font-size: 5.2mm;
+  margin-bottom: -7mm;
+}
+
+.karigar-slip-header h1 {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0;
+  color: #111;
+  font-family: "Monotype Corsiva", cursive;
+  font-size: 14.2mm;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1;
+  -webkit-text-stroke: 0.04mm currentColor;
+  column-gap: 1.5mm;
+}
+
+.karigar-slip-header h1 strong {
+  color: #e85e09;
+  font-size: 16.2mm;
+  font-weight: 700;
+}
+
+.karigar-slip-header h1 span {
+  color: #e85e09;
+}
+
+.karigar-slip-divider {
+  display: flex;
+  align-items: center;
+  width: 88%;
+  margin: 4.2mm auto 0;
+}
+
+.karigar-slip-divider::before,
+.karigar-slip-divider::after {
+  height: 0.25mm;
+  flex: 1;
+  content: "";
+  background: #9e5b27;
+}
+
+.karigar-slip-divider span {
+  width: 2.3mm;
+  height: 2.3mm;
+  margin: 0 2.2mm;
+  border: 0.25mm solid #9e5b27;
+  transform: rotate(45deg);
+}
+
+.karigar-slip-customer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(45mm, 0.75fr);
+  gap: 4.5mm 8mm;
+  padding: 6mm 2mm 5mm;
+  border-bottom: 0.25mm solid #171717;
+}
+
+.karigar-slip-field {
+  display: grid;
+  grid-template-columns: auto minmax(15mm, 1fr);
+  align-items: end;
+  gap: 3mm;
+  min-width: 0;
+}
+
+.karigar-slip-field span {
+  font-size: 3.6mm;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.karigar-slip-field strong {
+  min-height: 5.5mm;
+  padding: 1mm 1mm 0mm;
+  overflow: hidden;
+  border-bottom: 0.25mm solid #333;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 3.9mm;
+  font-weight: 500;
+}
+
+.karigar-slip-field--name,
+.karigar-slip-field--code {
+  grid-template-columns: 31mm minmax(15mm, 1fr);
+}
+
+.karigar-slip-field--booking,
+.karigar-slip-field--delivery {
+  grid-template-columns: 27mm minmax(18mm, 1fr);
+}
+
+.karigar-slip-section {
+  padding-top: 4.5mm;
+}
+
+.karigar-slip-section__title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 8mm;
+}
+
+.karigar-slip-section__title h2 {
+  margin: 0;
+  color: #171717;
+  font-size: 5mm;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.karigar-slip-section__title--centered {
+  justify-content: flex-start;
+}
+
+.karigar-slip-writing-box {
+  position: relative;
+  margin-top: 2.5mm;
+  overflow: hidden;
+  border: 0.4mm solid #202020;
+  border-radius: 2mm;
+  background-color: rgba(255, 255, 255, 0.22);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 9.3mm,
+    rgba(65, 65, 65, 0.5) 9.48mm,
+    transparent 9.7mm
+  );
+}
+
+.karigar-slip-writing-box--design {
+  height: 58mm;
+}
+
+.karigar-slip-writing-box--notes {
+  height: 49mm;
+}
+
+.karigar-slip-writing-box p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 2.4mm 3mm;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 4.1mm;
+  line-height: 9.48mm;
+  white-space: pre-wrap;
+}
+
+.karigar-slip-section--measurements {
+  padding-top: 4.5mm;
+}
+
+.karigar-slip-tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.2mm;
+  margin-top: 2.5mm;
+}
+
+.karigar-slip-table {
+  width: 100%;
+  height: 76mm;
+  overflow: hidden;
+  border: 0.3mm solid #202020;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 2mm;
+  table-layout: fixed;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 3.7mm;
+}
+
+.karigar-slip-table th,
+.karigar-slip-table td {
+  height: 8.2mm;
+  padding: 1mm 2mm;
+  border: 0;
+  border-right: 0.22mm solid #303030;
+  border-bottom: 0.22mm solid #303030;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.karigar-slip-table tr > :last-child {
+  border-right: 0;
+}
+
+.karigar-slip-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.karigar-slip-table th {
+  height: 9.2mm;
+  background: rgba(25, 25, 25, 0.035);
+  font-size: 3.8mm;
+  font-weight: 800;
+  text-align: center;
+}
+
+.karigar-slip-table td:first-child {
+  font-weight: 700;
+  text-align: center;
+}
+
+.karigar-slip-table td:nth-child(2) {
+  font-weight: 700;
+}
+
+.karigar-slip-table td:last-child {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 3.7mm;
+  text-align: center;
+}
+
+.karigar-slip-table__number {
+  width: 13mm;
+}
+
+.karigar-slip-table__size {
+  width: 29mm;
+}
+
+.karigar-slip-section--notes {
+  padding-top: 4.5mm;
+}
+
+.karigar-slip-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 16mm;
+  align-items: end;
+  align-content: end;
+  gap: 14mm;
+  padding: 0 2mm;
+}
+
+.karigar-slip-sheet > .karigar-slip-footer {
+  position: absolute;
+  right: 9mm;
+  bottom: 8mm;
+  left: 9mm;
+}
+
+.karigar-slip-signature {
+  display: flex;
+  min-width: 0;
+  min-height: 13mm;
+  align-items: end;
+  gap: 3mm;
+  font-size: 3.8mm;
+  font-weight: 800;
+}
+
+.karigar-slip-signature span {
+  white-space: nowrap;
+}
+
+.karigar-slip-signature i {
+  height: 13mm;
+  flex: 1;
+  border-bottom: 0.25mm solid #222;
+}
+
+@media (max-width: 880px) {
+  .karigar-slip-page {
+    overflow-x: auto;
+    padding: 0.75rem;
+  }
+
+  .karigar-slip-sheet,
+  .karigar-slip-toolbar {
+    transform-origin: top left;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body,
+  #root {
+    width: 210mm;
+    min-width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    margin: 0;
+    background: #fff !important;
+  }
+
+  .karigar-slip-page {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .karigar-slip-toolbar {
+    display: none !important;
+  }
+
+  .karigar-slip-sheet {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    margin: 0;
+    box-shadow: none;
+  }
+}

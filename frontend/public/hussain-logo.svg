@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Hussain Collection logo</title>
+  <defs>
+    <linearGradient id="left-lapel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7900" />
+      <stop offset="1" stop-color="#ff5a00" />
+    </linearGradient>
+    <linearGradient id="right-lapel" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7900" />
+      <stop offset="1" stop-color="#ff5a00" />
+    </linearGradient>
+  </defs>
+
+  <path
+    fill="#050505"
+    d="M313 202 402 178 512 231 622 178 711 202 548 874 512 904 476 874Z"
+  />
+
+  <path
+    fill="url(#left-lapel)"
+    d="m313 201-91 69 49 69-83 33 309 500-35-199-49-185-65-190Z"
+  />
+  <path
+    fill="url(#right-lapel)"
+    d="m711 201 91 69-49 69 83 33-309 500 35-199 49-185 65-190Z"
+  />
+
+  <path
+    fill="#fff"
+    stroke="#b9b9b9"
+    stroke-width="3"
+    d="M408 116c29 1 70 28 104 45-31 20-67 55-103 74-5-37-5-82-1-119Z"
+  />
+  <path
+    fill="#fff"
+    stroke="#b9b9b9"
+    stroke-width="3"
+    d="M616 116c-29 1-70 28-104 45 31 20 67 55 103 74 5-37 5-82 1-119Z"
+  />
+  <rect x="494" y="145" width="36" height="61" rx="9" fill="#fff" stroke="#b9b9b9" stroke-width="3" />
+
+  <circle cx="512" cy="340" r="22" fill="#fff" stroke="#b9b9b9" stroke-width="3" />
+  <circle cx="512" cy="471" r="22" fill="#fff" stroke="#b9b9b9" stroke-width="3" />
+  <circle cx="512" cy="598" r="22" fill="#fff" stroke="#b9b9b9" stroke-width="3" />
+</svg>

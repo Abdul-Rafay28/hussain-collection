@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")  
+}
+
+enum UserRole {
+  ADMIN
+  EMPLOYEE
+
+}
+
+enum OrderStatus {
+  PENDING
+  IN_PROGRESS
+  READY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PARTIAL_PAID
+  PAID
+
+}
+
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  userName  String   @unique
+  password  String
+  role      UserRole @default(EMPLOYEE)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt 
+
+}
+
+
+model Customer {
+  id               Int      @id @default(autoincrement())
+  firstName        String
+  lastName         String
+  customerCode     String @unique
+  phone            String
+  address          String?
+  city             String?
+  orders           Order[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([phone])
+  @@index([firstName])
+  @@index([lastName])
+  @@index([customerCode])
+}
+
+
+  model Order {
+    id                 Int         @id @default(autoincrement())
+    customerId         Int
+    customer           Customer    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+    dressType          String?
+    quantity           Int         @default(1)
+    fabricColor        String?
+    designInstructions String?
+    status             OrderStatus 
+    deliveryDate       DateTime?
+  
+    measurement        Measurement?
+    payment            Payment?
+
+    createdAt          DateTime    @default(now())
+    updatedAt          DateTime    @updatedAt
+
+    @@index([customerId])
+    @@index([status])
+
+  }
+
+model Measurement {
+  id                    Int      @id @default(autoincrement())
+  orderId               Int      @unique
+  order                 Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  length                String?
+  shoulder              String?
+  chest                 String?
+  waist                 String?
+  hip                   String?
+  sleeve                String?
+  collar                String?
+  armhole               String?
+  cuff                  String?
+  thighs                String?
+  fly                   String?
+  trouserLength         String?
+  bottomPancha          String?
+  shalwarLength         String?
+  kameezLength          String?
+  
+  extraMeasurementNotes String?
+
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+}
+
+
+model Payment {
+  id              Int           @id @default(autoincrement())
+  orderId         Int           @unique
+  order           Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  totalAmount     Decimal       @default(0)
+  advanceAmount   Decimal       @default(0)
+  remainingAmount Decimal       @default(0)
+  paymentStatus   PaymentStatus @default(UNPAID)
+
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+

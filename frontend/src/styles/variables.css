@@ -1,0 +1,20 @@
+:root {
+  --black: #070707;
+  --black-soft: #101010;
+  --charcoal: #181818;
+  --card-dark: rgba(18, 18, 18, 0.82);
+  --dark-card: #1F1712;
+  --deep-brown: #2A1408;
+
+  --orange: #F97316;
+  --orange-dark: #C94F08;
+  --orange-soft: #FF9A3D;
+  --gold-orange: #D9902F;
+
+  --text-main: #FFF7EE;
+  --text-muted: #B8AAA0;
+  --border-orange: rgba(249, 115, 22, 0.45);
+  --border: rgba(249, 115, 22, 0.25);
+  --card-border: rgba(255, 154, 61, 0.22);
+}
+  
