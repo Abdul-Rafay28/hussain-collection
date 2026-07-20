@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import prisma from '../config/prisma.js';
 
@@ -11,18 +10,18 @@ const createOwner = async () => {
       throw new Error('OWNER_USERNAME and OWNER_PASSWORD are required');
     }
 
-    const hashedPassword = await bcrypt.hash(userPassword, 12);
+    const hashedPassword = await bcrypt.hash(userPassword, 10);
 
     await prisma.user.upsert({
-      where: { userName },
-
+      where: {
+        userName,
+      },
       update: {
         name: 'Hussain Collection',
         password: hashedPassword,
         role: 'ADMIN',
         isActive: true,
       },
-
       create: {
         name: 'Hussain Collection',
         userName,
@@ -33,8 +32,8 @@ const createOwner = async () => {
     });
 
     console.log('Owner created/updated successfully');
-  } catch (error) {
-    console.error('Owner setup failed:', error.message);
+  } catch (err) {
+    console.error('Owner creation failed:', err.message);
     process.exitCode = 1;
   } finally {
     await prisma.$disconnect();
