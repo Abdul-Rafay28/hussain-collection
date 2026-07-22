@@ -66,7 +66,7 @@
   left: 50%;
   z-index: 0;
   display: block;
-  width: 205mm;
+  width: 78mm;
   height: auto;
   object-fit: contain;
   opacity: 0.085;
@@ -93,8 +93,6 @@
   background: transparent;
   box-shadow: none;
   filter: none;
-  transform: scale(2.7);
-  transform-origin: center;
 }
 
 .customer-slip-header__brand {

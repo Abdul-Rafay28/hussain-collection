@@ -1,0 +1,37 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" role="img" aria-labelledby="title">
+  <title id="title">Hussain Collection tailoring logo</title>
+  <defs>
+    <linearGradient id="lapel" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ff6a2f" />
+      <stop offset="0.55" stop-color="#ff4f18" />
+      <stop offset="1" stop-color="#f33d0b" />
+    </linearGradient>
+    <linearGradient id="blackDetail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171717" />
+      <stop offset="1" stop-color="#050505" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#lapel)" d="M92 112 28 212l77 98-102 46 298 449L164 394 136 292Z" />
+  <path fill="url(#lapel)" d="m628 112 64 100-77 98 102 46-298 449 137-411 28-102Z" />
+
+  <path fill="url(#blackDetail)" d="M214 42c49 6 99 43 146 65-42 31-96 77-153 88 7-54 4-104 7-153Z" />
+  <path fill="url(#blackDetail)" d="M506 42c-49 6-99 43-146 65 42 31 96 77 153 88-7-54-4-104-7-153Z" />
+  <ellipse cx="360" cy="109" rx="22" ry="18" fill="#080808" />
+
+  <g fill="url(#blackDetail)">
+    <circle cx="360" cy="294" r="36" />
+    <circle cx="360" cy="452" r="36" />
+    <circle cx="360" cy="610" r="36" />
+  </g>
+  <g fill="#f8f8f8">
+    <circle cx="348" cy="282" r="5" /><circle cx="372" cy="282" r="5" />
+    <circle cx="348" cy="306" r="5" /><circle cx="372" cy="306" r="5" />
+    <circle cx="348" cy="440" r="5" /><circle cx="372" cy="440" r="5" />
+    <circle cx="348" cy="464" r="5" /><circle cx="372" cy="464" r="5" />
+    <circle cx="348" cy="598" r="5" /><circle cx="372" cy="598" r="5" />
+    <circle cx="348" cy="622" r="5" /><circle cx="372" cy="622" r="5" />
+  </g>
+</svg>
+
+
+

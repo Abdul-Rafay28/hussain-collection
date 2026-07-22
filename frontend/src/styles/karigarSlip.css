@@ -80,7 +80,7 @@
   left: 50%;
   z-index: 0;
   display: block;
-  width: 210mm;
+  width: 98mm;
   height: auto;
   object-fit: contain;
   opacity: 0.1;
@@ -115,8 +115,6 @@
   box-shadow: none;
   filter: none;
   image-rendering: auto;
-  transform: scale(2.7);
-  transform-origin: center;
 }
 
 .karigar-slip-header__brand {

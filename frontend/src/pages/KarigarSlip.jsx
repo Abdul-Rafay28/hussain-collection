@@ -99,14 +99,14 @@ function KarigarSlip() {
       <article className="karigar-slip-sheet" aria-label="Karigar work slip">
         <img
           className="karigar-slip-watermark"
-          src="/hussain-slip-logo.png"
+          src="/hussain-slip-logo.svg"
           alt=""
           aria-hidden="true"
         />
 
         <header className="karigar-slip-header">
           <div className="karigar-slip-header__logo">
-            <img src="/hussain-slip-logo.png" alt="Hussain Collection logo" />
+            <img src="/hussain-slip-logo.svg" alt="Hussain Collection logo" />
           </div>
           <div className="karigar-slip-header__brand">
             <h1><strong>Hussain</strong><span> Collection</span></h1>

@@ -96,10 +96,10 @@ function CustomerSlip() {
       </nav>
 
       <article className="customer-slip-sheet" aria-label="Hussain Collection customer slip">
-        <img className="customer-slip-watermark" src="/hussain-slip-logo.png" alt="" aria-hidden="true" />
+        <img className="customer-slip-watermark" src="/hussain-slip-logo.svg" alt="" aria-hidden="true" />
 
         <header className="customer-slip-header">
-          <img className="customer-slip-header__logo" src="/hussain-slip-logo.png" alt="Hussain Collection logo" />
+          <img className="customer-slip-header__logo" src="/hussain-slip-logo.svg" alt="Hussain Collection logo" />
           <div className="customer-slip-header__brand">
             <h1><strong>Hussain</strong><span> Collection</span></h1>
             <p>Gents Specialist</p>
