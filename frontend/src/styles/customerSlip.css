@@ -46,7 +46,7 @@
   margin: 0 auto;
   padding: 5mm 4.5mm 10mm;
   overflow: hidden;
-  border: 0.3mm solid #242424;
+  /* border: 0.3mm solid #242424; */
   color: #121212;
   background: #fff;
   box-shadow: 0 1.4rem 3.5rem rgba(0, 0, 0, 0.16);
@@ -104,10 +104,10 @@
   margin: 0;
   color: #111;
   font-family: "Monotype Corsiva", cursive;
-  font-size: 8.4mm;
+  font-size: 14.4mm;
   font-style: italic;
   font-weight: 800;
-  letter-spacing: 0;
+  letter-spacing: 3px;
   line-height: 0.95;
   white-space: nowrap;
 }
@@ -115,7 +115,7 @@
 .customer-slip-header__brand h1 strong {
   font-family: "Monotype Corsiva", cursive;
   color: #e85e09;
-  font-size: 10.6mm;
+  font-size: 18.6mm;
   font-style: italic;
   font-weight: 700;
 }
@@ -195,7 +195,7 @@
 }
 
 .customer-slip-fields dt {
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .customer-slip-fields dd {
@@ -213,7 +213,7 @@
 .customer-slip-computer-id h2 {
   margin: 0 0 2.5mm;
   font-size: 4mm;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0;
 }
 
@@ -224,11 +224,10 @@
   place-items: center;
   padding: 2mm;
   border: 0.50mm solid #181818;
-  /* border-radius: 4mm; */
   color: #151515;
   background: rgba(255, 255, 255, 0.72);
-  font-size: 3.9mm;
-  font-weight: 800;
+  font-size: 4.9mm;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -265,8 +264,8 @@
   flex: 1;
   align-self: end;
   gap: 1.5mm;
-  font-size: 3.7mm;
-  font-weight: 800;
+  font-size: 4.2mm;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -291,13 +290,14 @@
   align-items: center;
   gap: 4mm;
   margin: 0;
-  font-size: 4  mm;
+  font-size: 4mm;
   line-height: 1.25;
+  letter-spacing: 0.2px;
 }
 
 .customer-slip-phones img {
   display: block;
-  width: 4.2mm;
+  width: 5.2mm;
   height: 4.2mm;
   object-fit: contain;
 }
@@ -321,7 +321,7 @@
   justify-content: center;
   gap: 1.3mm 3mm;
   margin-top: 2mm;
-  font-size: 2.45mm;
+  font-size: 2.55mm;
   line-height: 1.25;
 }
 
@@ -394,28 +394,37 @@
 
 @media print {
   @page {
-    size: 148mm 192mm;
-    margin: 3mm;
+    size: A4 portrait;
+    margin: 0;
   }
 
   html,
   body,
   #root {
-    width: 142mm;
-    min-width: 142mm;
-    height: 186mm;
-    min-height: 186mm;
+    width: 210mm;
+    min-width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
     margin: 0;
+    padding: 0;
+    overflow: hidden !important;
     background: #fff !important;
   }
 
   .customer-slip-page {
-    width: 142mm;
-    height: 186mm;
-    min-height: 186mm;
+    position: relative;
+    width: 310mm;
+    height: 297mm;
+    min-height: 297mm;
     padding: 0;
-    overflow: hidden;
-    background: #fff;
+    overflow: hidden !important;
+    background: #fff !important;
+    break-after: avoid;
+    break-before: avoid;
+    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-before: avoid;
+    page-break-inside: avoid;
   }
 
   .customer-slip-toolbar {
@@ -423,10 +432,31 @@
   }
 
   .customer-slip-sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 142mm;
-    height: 186mm;
-    min-height: 186mm;
+    height: 200.8mm;
+    min-height: 200.8mm;
     margin: 0;
+    transform: scale(1.4788);
+    transform-origin: top left;
+    background:
+      linear-gradient(135deg, #111 0 88%, transparent 88%) bottom left / 50% 7mm no-repeat,
+      linear-gradient(135deg, transparent 0 11%, #ed620d 11%) bottom right / 56% 7mm no-repeat,
+      #fff !important;
+    background-clip: border-box;
+    background-origin: border-box;
     box-shadow: none;
+    break-after: avoid;
+    break-before: avoid;
+    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-before: avoid;
+    page-break-inside: avoid;
+  }
+
+  .customer-slip-ribbon {
+    display: none;
   }
 }

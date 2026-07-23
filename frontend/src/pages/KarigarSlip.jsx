@@ -109,7 +109,7 @@ function KarigarSlip() {
             <img src="/hussain-slip-logo.svg" alt="Hussain Collection logo" />
           </div>
           <div className="karigar-slip-header__brand">
-            <h1><strong>Hussain</strong><span> Collection</span></h1>
+            <h1><strong>H</strong><span> Collection</span></h1>
             <p>Measurement Receipt</p>
             <div className="karigar-slip-divider" aria-hidden="true">
               <span />

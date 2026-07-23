@@ -52,7 +52,7 @@
   margin: 0 auto;
   padding: 8mm 10mm 7mm;
   overflow: hidden;
-  border: 0.35mm solid #181818;
+  /* border: 0.35mm solid #181818; */
   color: #151515;
   background: #fff;
   box-shadow: 0 1.3rem 3rem rgba(0, 0, 0, 0.16);
@@ -138,10 +138,10 @@
   margin: 0;
   color: #111;
   font-family: "Monotype Corsiva", cursive;
-  font-size: 14.2mm;
+  font-size: 18.2mm;
   font-weight: 700;
   font-style: italic;
-  letter-spacing: 0;
+  letter-spacing: 3px;
   line-height: 1;
   -webkit-text-stroke: 0.04mm currentColor;
   column-gap: 1.5mm;
@@ -149,7 +149,7 @@
 
 .karigar-slip-header h1 strong {
   color: #e85e09;
-  font-size: 16.2mm;
+  font-size: 22.2mm;
   font-weight: 700;
 }
 
@@ -241,7 +241,7 @@
   letter-spacing: 0;
   line-height: 1;
   text-align: left;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .karigar-slip-section__title--centered {
@@ -255,13 +255,13 @@
   border: 0.4mm solid #202020;
   border-radius: 2mm;
   background-color: rgba(255, 255, 255, 0.22);
-  background-image: repeating-linear-gradient(
+  /* background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
     transparent 9.3mm,
     rgba(65, 65, 65, 0.5) 9.48mm,
     transparent 9.7mm
-  );
+  ); */
 }
 
 .karigar-slip-writing-box--design {
@@ -425,16 +425,25 @@
     height: 297mm;
     min-height: 297mm;
     margin: 0;
+    padding: 0;
+    overflow: hidden !important;
     background: #fff !important;
   }
 
   .karigar-slip-page {
+    position: relative;
     width: 210mm;
     height: 297mm;
     min-height: 297mm;
     padding: 0;
-    overflow: hidden;
-    background: #fff;
+    overflow: hidden !important;
+    background: #fff !important;
+    break-after: avoid;
+    break-before: avoid;
+    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-before: avoid;
+    page-break-inside: avoid;
   }
 
   .karigar-slip-toolbar {
@@ -442,10 +451,21 @@
   }
 
   .karigar-slip-sheet {
+    position: absolute;
+    top: 6mm;
+    left: 0;
     width: 210mm;
-    height: 297mm;
-    min-height: 297mm;
+    height: 328mm;
+    min-height: 328mm;
     margin: 0;
+    transform: scaleY(0.8689);
+    transform-origin: top left;
     box-shadow: none;
+    break-after: avoid;
+    break-before: avoid;
+    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-before: avoid;
+    page-break-inside: avoid;
   }
 }

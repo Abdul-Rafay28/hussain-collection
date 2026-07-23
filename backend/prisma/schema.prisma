@@ -68,7 +68,7 @@ model Customer {
     dressType          String?
     quantity           Int         @default(1)
     fabricColor        String?
-    designInstructions String?
+    designInstructions String? @db.Text
     status             OrderStatus 
     deliveryDate       DateTime?
   
@@ -104,7 +104,7 @@ model Measurement {
   shalwarLength         String?
   kameezLength          String?
   
-  extraMeasurementNotes String?
+  extraMeasurementNotes String? @db.Text
 
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt

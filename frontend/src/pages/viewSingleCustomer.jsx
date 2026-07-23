@@ -401,10 +401,16 @@ function ViewSingleCustomer() {
                                                     <h4>Measurements</h4>
                                                     <dl className="single-measurement-grid">
                                                         {Object.entries(order.measurement || {})
-                                                            .filter(([key]) => key !== 'extraMeasurementNotes')
+                                                            .filter(([key]) => !['id', 'orderId', 'extraMeasurementNotes'].includes(key))
                                                             .map(([key, value]) => (
                                                                 <div key={key}>
-                                                                    <dt>{key}</dt>
+                                                                    <dt>
+                                                                        {key === 'createdAt'
+                                                                            ? 'Created At'
+                                                                            : key === 'updatedAt'
+                                                                                ? 'Updated At'
+                                                                                : key}
+                                                                    </dt>
                                                                     <dd>
                                                                         {key === 'createdAt' || key === 'updatedAt'
                                                                             ? formatDateOnly(value)
@@ -431,7 +437,7 @@ function ViewSingleCustomer() {
                                                 <button
                                                     type="button"
                                                     onClick={() => navigate(
-                                                        `/customers/${customerId}/orders/${order.id}/karigar-slip`,
+                                                        `/customers/${customerId}/orders/${order.id}/measurement-receipt`,
                                                         { state: { customer: data, order } }
                                                     )}
                                                 >
@@ -439,7 +445,7 @@ function ViewSingleCustomer() {
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    onClick={() => navigate(`/orders/${order.id}/customer-slip`)}
+                                                    onClick={() => navigate(`/orders/${order.id}/customer-receipt`)}
                                                 >
                                                     Customer Receipt
                                                 </button>

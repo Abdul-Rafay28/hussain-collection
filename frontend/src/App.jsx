@@ -54,12 +54,12 @@ function App() {
             <EditOrder />
           </ProtectedRoute>
         } />
-        <Route path='/customers/:customerId/orders/:orderId/karigar-slip' element={
+        <Route path='/customers/:customerId/orders/:orderId/measurement-receipt' element={
           <ProtectedRoute>
             <KarigarSlip />
           </ProtectedRoute>
         } />
-        <Route path='/orders/:orderId/customer-slip' element={
+        <Route path='/orders/:orderId/customer-receipt' element={
           <ProtectedRoute>
             <CustomerSlip />
           </ProtectedRoute>

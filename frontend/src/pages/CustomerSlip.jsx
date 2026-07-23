@@ -101,12 +101,12 @@ function CustomerSlip() {
         <header className="customer-slip-header">
           <img className="customer-slip-header__logo" src="/hussain-slip-logo.svg" alt="Hussain Collection logo" />
           <div className="customer-slip-header__brand">
-            <h1><strong>Hussain</strong><span> Collection</span></h1>
+            <h1><strong>H</strong><span>Collection</span></h1>
             <p>Gents Specialist</p>
             <ul aria-label="Services">
               <li>Image Print</li>
               <li>Stitching</li>
-              <li>Textile Design</li>
+              <li>Textile Design</li>   
               <li>Fabric Buying Sale</li>
               <li>Fabric Embroidery</li>
             </ul>
