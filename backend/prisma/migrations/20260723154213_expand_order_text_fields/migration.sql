@@ -1,5 +1,7 @@
 -- AlterTable
-ALTER TABLE `measurement` MODIFY `extraMeasurementNotes` TEXT NULL;
+ALTER TABLE `Measurement`
+MODIFY `extraMeasurementNotes` TEXT NULL;
 
 -- AlterTable
-ALTER TABLE `order` MODIFY `designInstructions` TEXT NULL;
+ALTER TABLE `Order`
+MODIFY `designInstructions` TEXT NULL;
