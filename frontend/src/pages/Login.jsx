@@ -81,7 +81,7 @@ function Login() {
         <form onSubmit={handleLogin} className="login-panel" aria-label="Login panel">
           <div className="login-panel__inner">
             <div className="brand-logo brand-logo--light brand-logo--default">
-              <img className="brand-logo__image" src="/hussain-logo.svg" alt="Hussain Collection logo" />
+              <img className="brand-logo__image" src="/hussain-logo-v2.svg" alt="Hussain Collection logo" />
               <span className="brand-logo__text">
                 <strong>
                   <span>Hussain</span>
@@ -138,7 +138,7 @@ function Login() {
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     title={showPassword ? "Hide password" : "Show password"}
                   >
-                    {showPassword ? <FaEye /> : <FaEyeSlash />}
+                    {showPassword ? <FaEyeSlash /> : <FaEye />}
                   </button>
                 </span>
               </label>

@@ -209,7 +209,7 @@ function EditOrder() {
       <div className="order-workspace-shell">
         <header className="order-workspace-header">
           <div className="order-workspace-header__brand">
-            <img src="/hussain-logo.svg" alt="Hussain Collection logo" />
+            <img src="/hussain-logo-v2.svg" alt="Hussain Collection logo" />
             <div>
               <h1 className="software-brand-heading">
                 <span className="software-brand-heading__hussain">Hussain</span>{' '}

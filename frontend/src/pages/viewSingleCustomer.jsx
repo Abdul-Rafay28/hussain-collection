@@ -241,7 +241,7 @@ function ViewSingleCustomer() {
                     <div className="single-customer-header__brand">
                         <img
                             className="single-customer-header__logo"
-                            src="/hussain-logo.svg"
+                            src="/hussain-logo-v2.svg"
                             alt="Hussain Collection logo"
                         />
                         <div>

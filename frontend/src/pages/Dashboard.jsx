@@ -80,7 +80,7 @@ import { apiFetch } from "../config/api";
           <aside className="sidebar">
             <div className="sidebar__brand">
               <div className="brand-logo brand-logo--light brand-logo--default">
-                <img className="brand-logo__image" src="/hussain-logo.svg" alt="Hussain Collection logo" />
+                <img className="brand-logo__image" src="/hussain-logo-v2.svg" alt="Hussain Collection logo" />
                 <span className="brand-logo__text">
                   <strong>
                     <span>Hussain</span>
@@ -130,7 +130,7 @@ import { apiFetch } from "../config/api";
               <section className="dashboard-welcome">
                 <div className="dashboard-welcome__mark" aria-hidden="true">
                   <div className="brand-logo brand-logo--light brand-logo--default">
-                    <img className="brand-logo__image" src="/hussain-logo.svg" alt="Hussain Collection logo" />
+                    <img className="brand-logo__image" src="/hussain-logo-v2.svg" alt="Hussain Collection logo" />
                     <span className="brand-logo__text">
                       <strong>
                         <span>Hussain</span>

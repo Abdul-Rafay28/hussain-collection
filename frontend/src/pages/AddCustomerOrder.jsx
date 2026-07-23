@@ -268,7 +268,7 @@ function AddCustomerOrder() {
             <section className="add-order-shell">
                 <header className="add-order-header">
                     <div className="add-order-brand" aria-hidden="true">
-                        <img className="brand-logo__image" src="/hussain-logo.svg" alt="Hussain Collection logo" />
+                        <img className="brand-logo__image" src="/hussain-logo-v2.svg" alt="Hussain Collection logo" />
                     </div>
                     <div>
                         <h1 className="software-brand-heading">

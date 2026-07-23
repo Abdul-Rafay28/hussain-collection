@@ -56,7 +56,7 @@ function ViewCustomers() {
                     <div className="view-customers-header__brand">
                         <img
                             className="view-customers-header__logo"
-                            src="/hussain-logo.svg"
+                            src="/hussain-logo-v2.svg"
                             alt="Hussain Collection logo"
                         />
 
