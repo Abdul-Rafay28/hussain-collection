@@ -9,6 +9,7 @@ import EditOrder from './pages/EditOrder.jsx';
 import KarigarSlip from './pages/KarigarSlip.jsx';
 import CustomerSlip from './pages/CustomerSlip.jsx';
 import ProtectedRoute from './pages/ProtectedRoute.jsx';
+import ViewOrders from './pages/ViewOrders.jsx';
 
 function App() {
   return (
@@ -32,6 +33,11 @@ function App() {
         <Route path='/Customers' element={
           <ProtectedRoute>
             <ViewCustomers />
+          </ProtectedRoute>
+        } />
+        <Route path='/orders' element={
+          <ProtectedRoute>
+            <ViewOrders />
           </ProtectedRoute>
         } />
         <Route path='/customer/:customerId' element={

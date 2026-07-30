@@ -1,0 +1,6 @@
+/* Responsive controls stay completely out of the approved desktop layout. */
+.dashboard-menu-toggle,
+.sidebar__close-button,
+.dashboard-sidebar-backdrop {
+  display: none;
+}

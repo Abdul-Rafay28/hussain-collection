@@ -31,6 +31,9 @@ function ViewSingleCustomer() {
     const [confirmingCustomerDelete, setConfirmingCustomerDelete] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
+    const cameFromOrders = location.state?.from === 'orders';
+    const backDestination = cameFromOrders ? '/orders' : '/customers';
+    const backLabel = cameFromOrders ? 'Back to Orders' : 'Back to Customers';
 
     const { customerId } = useParams();
 
@@ -44,7 +47,10 @@ function ViewSingleCustomer() {
         if (!incomingMessage) return;
 
         setSuccessMessage(incomingMessage);
-        navigate(location.pathname, { replace: true, state: null });
+        navigate(location.pathname, {
+            replace: true,
+            state: location.state?.from ? { from: location.state.from } : null,
+        });
     }, [location.pathname, location.state, navigate]);
 
     useEffect(() => {
@@ -265,8 +271,8 @@ function ViewSingleCustomer() {
                             Add New Order
                         </button>
 
-                        <button onClick={() => navigate('/customers')} className="single-customer-back" type="button">
-                            Back to Customers
+                        <button onClick={() => navigate(backDestination)} className="single-customer-back" type="button">
+                            {backLabel}
                         </button>
                     </div>
                 </header>

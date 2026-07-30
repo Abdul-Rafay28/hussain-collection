@@ -27,7 +27,7 @@ export const login = async (req, res) => {
 
     res.cookie('token', result.token, {
       ...cookieOptions,
-      maxAge: 24 * 60 * 60 * 1000,
+      maxAge: 30 * 60 * 1000,
     });
 
     return res.status(200).json({
