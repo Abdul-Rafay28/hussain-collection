@@ -9,6 +9,8 @@ import { updateCustomerController } from '../controllers/updateCustomerControlle
 import { workSlipController } from '../controllers/workSlipController.js';
 import { customerSlipController } from '../controllers/customerSlipController.js';
 import { deleteCustomerController, deleteOrderController } from '../controllers/deleteOrderController.js';
+import { dashboardController } from '../controllers/dashboardController.js';
+import { viewOrdersController } from '../controllers/viewOrdersController.js';
 
 const routes = express.Router();
 
@@ -19,6 +21,10 @@ routes.post('/createCustomerOrder', verifyToken, customerOrderCreate);
 routes.post('/existingCustomer-order', verifyToken, existingCustomerOrderCreate);
 
 routes.get('/customers', verifyToken, viewCustomerController);
+
+routes.get('/dashboard/summary', verifyToken, dashboardController);
+
+routes.get('/orders', verifyToken, viewOrdersController);
 
 routes.get('/customer/:customerId', verifyToken, singleCustomerController);
 

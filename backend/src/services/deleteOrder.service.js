@@ -18,11 +18,8 @@ export const deleteOrderService = async ({orderId})=>{
             id: Number(orderId)
         }
     });
-
     return true;
 }
-
-
 export const deleteCustomerService = async ({ customerId }) => {
   const id = Number(customerId);
 

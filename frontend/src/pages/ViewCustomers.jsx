@@ -160,7 +160,13 @@ function ViewCustomers() {
                                         </div>
                                     </dl>
 
-                                    <button onClick={() => navigate(`/customer/${customer.id}`)} className="customer-row-card__button" type="button">
+                                    <button
+                                        onClick={() => navigate(`/customer/${customer.id}`, {
+                                            state: { from: 'customers' },
+                                        })}
+                                        className="customer-row-card__button"
+                                        type="button"
+                                    >
                                         View Customer
                                     </button>
 
