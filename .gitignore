@@ -1,19 +1,15 @@
 node_modules/
 **/node_modules/
 
-.env
-.env.*
-**/.env
-**/.env.*
 !**/.env.example
 
 dist/
 **/dist/
 
 *.log
-.vscode/
 .DS_Store
 Thumbs.db
 
 frontend/*qa*.png
 frontend/route-*.png
+config.bat
