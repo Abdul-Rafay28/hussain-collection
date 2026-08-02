@@ -14,7 +14,7 @@ import {
   LuX,
 } from 'react-icons/lu';
 import '../styles/orderForm.css';
-import { apiFetch } from '../config/api';
+import { apiFetch } from '../config/api.js';
 
 const MONTH_LABELS = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',

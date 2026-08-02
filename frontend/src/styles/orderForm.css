@@ -162,8 +162,9 @@
 }
 
 .order-workspace-back:hover {
-  border-color: rgba(255, 154, 61, 0.78);
-  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(255, 154, 61, 0.8);
+  background: linear-gradient(135deg, rgba(201, 79, 8, 0.9), rgba(249, 115, 22, 0.82));
+  box-shadow: 0 0.9rem 2rem rgba(249, 115, 22, 0.14);
   transform: translateY(-1px);
 }
 

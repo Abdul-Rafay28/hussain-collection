@@ -115,6 +115,8 @@
   box-shadow: none;
   filter: none;
   image-rendering: auto;
+  position: relative;
+  bottom: 20px;
 }
 
 .karigar-slip-header__brand {
