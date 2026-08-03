@@ -106,7 +106,7 @@ function CustomerSlip() {
             <ul aria-label="Services">
               <li>Image Print</li>
               <li>Stitching</li>
-              <li>Textile Design</li>   
+              <li>Textile Design</li>
               <li>Fabric Buying Sale</li>
               <li>Fabric Embroidery</li>
             </ul>
@@ -131,11 +131,14 @@ function CustomerSlip() {
 
         <section className="customer-slip-lower">
           <div className="customer-slip-lower__left">
-            <img
-              className="customer-slip-qr"
-              src="/customer-slip-qr-placeholder.svg"
-              alt="Hussain Collection website QR code"
-            />
+            <figure className="customer-slip-qr-block">
+              <img
+                className="customer-slip-qr"
+                src="/customer-slip-qr-placeholder.svg"
+                alt="Hussain Collection website QR code"
+              />
+              <figcaption>Scan to visit our website</figcaption>
+            </figure>
             <div className="customer-slip-signature">
               <i aria-hidden="true" />
               <span>Signature</span>

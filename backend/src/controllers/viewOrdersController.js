@@ -2,7 +2,8 @@ import { viewOrdersService } from '../services/viewOrders.service.js';
 
 export const viewOrdersController = async (req, res) => {
     try {
-        const data = await viewOrdersService();
+        const { page = 1, limit = 20 } = req.query;
+        const data = await viewOrdersService({ page, limit });
 
         return res.status(200).json({
             success: true,

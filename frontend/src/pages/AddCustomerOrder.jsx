@@ -185,7 +185,11 @@ function AddCustomerOrder() {
             }
 
             if (action === 'view') {
-                navigate(`/customer/${customerId}`);
+                navigate(`/customer/${customerId}`, {
+                    state: {
+                        orderActionMessage: 'Customer and order created successfully.',
+                    },
+                });
             }
         } catch (err) {
             console.error('Save order error:', err);

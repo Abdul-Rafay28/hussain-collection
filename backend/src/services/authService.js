@@ -13,7 +13,7 @@ export const loginService = async ({ userName, userPassword }) => {
   });
 
   if (!user) {
-    const error = new Error('Invalid username or password');
+    const error = new Error('Invalid username');
     error.statusCode = 401;
     throw error;
   }
@@ -30,7 +30,7 @@ export const loginService = async ({ userName, userPassword }) => {
   );
 
   if (!passwordMatched) {
-    const error = new Error('Invalid username or password');
+    const error = new Error('Invalid  password');
     error.statusCode = 401;
     throw error;
   }

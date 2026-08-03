@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { LuArrowLeft, LuClipboardList } from 'react-icons/lu';
+import { LuClipboardList } from 'react-icons/lu';
 import { apiFetch } from '../config/api';
 import '../styles/viewOrders.css';
 
@@ -24,22 +24,57 @@ const displayValue = (value) => {
 
 const formatStatus = (value) => displayValue(value).toString().replaceAll('_', ' ');
 
+const INITIAL_VISIBLE_ORDERS = 6;
+const VISIBLE_ORDER_BATCH = 5;
+
 function ViewOrders() {
   const navigate = useNavigate();
   const [orderGroups, setOrderGroups] = useState([]);
   const [totalOrders, setTotalOrders] = useState(0);
+  const [pagination, setPagination] = useState(null);
+  const [page, setPage] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const [visibleOrderCount, setVisibleOrderCount] = useState(INITIAL_VISIBLE_ORDERS);
+  const lazyLoadRef = useRef(null);
+  const limit = 20;
+
+  const ordersOnCurrentPage = orderGroups.reduce(
+    (total, group) => total + (Array.isArray(group.orders) ? group.orders.length : 0),
+    0,
+  );
+
+  let remainingVisibleOrders = visibleOrderCount;
+  const visibleOrderGroups = orderGroups.reduce((groups, group) => {
+    if (remainingVisibleOrders <= 0) return groups;
+
+    const groupOrders = Array.isArray(group.orders) ? group.orders : [];
+    const visibleOrders = groupOrders.slice(0, remainingVisibleOrders);
+
+    if (visibleOrders.length > 0) {
+      groups.push({
+        ...group,
+        orders: visibleOrders,
+        totalOrdersInGroup: groupOrders.length,
+      });
+      remainingVisibleOrders -= visibleOrders.length;
+    }
+
+    return groups;
+  }, []);
+
+  const hasMoreVisibleOrders = visibleOrderCount < ordersOnCurrentPage;
 
   useEffect(() => {
     const controller = new AbortController();
+    setVisibleOrderCount(INITIAL_VISIBLE_ORDERS);
 
     const getOrders = async () => {
       setIsLoading(true);
       setError('');
 
       try {
-        const response = await apiFetch('/orders', {
+        const response = await apiFetch(`/orders?page=${page}&limit=${limit}`, {
           method: 'GET',
           signal: controller.signal,
         });
@@ -51,6 +86,7 @@ function ViewOrders() {
 
         setOrderGroups(res.data?.orderGroups || []);
         setTotalOrders(res.data?.totalOrders || 0);
+        setPagination(res.data?.pagination || null);
       } catch (err) {
         if (err.name !== 'AbortError') {
           setError(err.message || 'Unable to load orders. Please try again.');
@@ -65,7 +101,28 @@ function ViewOrders() {
     getOrders();
 
     return () => controller.abort();
-  }, []);
+  }, [page]);
+
+  useEffect(() => {
+    const sentinel = lazyLoadRef.current;
+
+    if (isLoading || error || !hasMoreVisibleOrders || !sentinel) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+
+        setVisibleOrderCount((currentCount) => (
+          Math.min(currentCount + VISIBLE_ORDER_BATCH, ordersOnCurrentPage)
+        ));
+      },
+      { rootMargin: '220px 0px' },
+    );
+
+    observer.observe(sentinel);
+
+    return () => observer.disconnect();
+  }, [error, hasMoreVisibleOrders, isLoading, ordersOnCurrentPage]);
 
   return (
     <main className="view-orders-page">
@@ -127,14 +184,23 @@ function ViewOrders() {
             </div>
           )}
 
-          {!isLoading && !error && orderGroups.map((group) => (
+          {!isLoading && !error && visibleOrderGroups.map((group) => (
             <section className="customer-order-group" key={group.customerId}>
               <header className="customer-order-group__header">
-                <div>
-                  <span>Customer ID</span>
-                  <h2>{group.customerCode}</h2>
+                <div className="customer-order-group__identity">
+                  <div>
+                    <span>Customer ID</span>
+                    <h2>{group.customerCode}</h2>
+                  </div>
+                  <div>
+                    <span>Customer Name</span>
+                    <h2>{[group.firstName, group.lastName].filter(Boolean).join(' ') || '-'}</h2>
+                  </div>
                 </div>
-                <p>{group.orders.length} {group.orders.length === 1 ? 'Order' : 'Orders'}</p>
+                <p>
+                  {group.totalOrdersInGroup}{' '}
+                  {group.totalOrdersInGroup === 1 ? 'Order' : 'Orders'}
+                </p>
               </header>
 
               <div className="customer-order-group__orders">
@@ -162,11 +228,7 @@ function ViewOrders() {
                       }}
                     >
                     <article className="view-order-card" key={order.id}>
-                      <header className="view-order-card__header">
-                        <div>
-                          <span>Order ID</span>
-                          <h3>ORD-{String(order.id).padStart(4, '0')}</h3>
-                        </div>
+                      <header className="view-order-card__header view-order-card__status-only">
                         <span className={`view-order-status view-order-status--${statusClass}`}>
                           {formatStatus(order.status)}
                         </span>
@@ -197,7 +259,38 @@ function ViewOrders() {
               </div>
             </section>
           ))}
+
+          {!isLoading && !error && hasMoreVisibleOrders && (
+            <div className="view-orders-lazy-sentinel" ref={lazyLoadRef} aria-live="polite">
+              <span aria-hidden="true" />
+              <p>Loading more orders...</p>
+            </div>
+          )}
         </section>
+
+        {!isLoading && !error && orderGroups.length > 0 && !hasMoreVisibleOrders && (
+          <footer className="view-orders-pagination" aria-label="Order pagination">
+            <button
+              type="button"
+              disabled={page === 1}
+              onClick={() => setPage((currentPage) => currentPage - 1)}
+            >
+              Previous
+            </button>
+
+            <span>
+              Page {pagination?.currentPage || page} of {pagination?.totalPages || 1}
+            </span>
+
+            <button
+              type="button"
+              disabled={!pagination || page >= pagination.totalPages}
+              onClick={() => setPage((currentPage) => currentPage + 1)}
+            >
+              Next
+            </button>
+          </footer>
+        )}
       </section>
     </main>
   );

@@ -235,22 +235,37 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 50mm;
   align-items: end;
-  gap: 15mm;
+  gap: 8mm;
   margin-top: auto;
   padding: 8mm 3mm 4mm;
 }
 
 .customer-slip-lower__left {
-  display: flex;
+  display: grid;
+  grid-template-columns: 32mm minmax(27mm, 1fr);
   min-width: 0;
   align-items: end;
-  gap: 7mm;
+  gap: 8mm;
+}
+
+.customer-slip-qr-block {
+  display: grid;
+  justify-items: center;
+  gap: 1.2mm;
+  width: 32mm;
+  margin: 0;
+  color: #292929;
+  font-size: 2.25mm;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
 }
 
 .customer-slip-qr {
   display: block;
-  width: 22mm;
-  height: 22mm;
+  width: 27mm;
+  height: 27mm;
   flex: 0 0 auto;
   object-fit: contain;
   background: #fff;
@@ -263,6 +278,7 @@
   min-width: 27mm;
   flex: 1;
   align-self: end;
+  justify-self: end;
   gap: 1.5mm;
   font-size: 4.2mm;
   font-weight: 600;
@@ -278,6 +294,7 @@
 
 .customer-slip-phones {
   display: grid;
+  justify-self: end;
   gap: 1.5mm;
   margin: 0;
   color: #161616;

@@ -176,6 +176,17 @@
   margin-top: 1rem;
 }
 
+.customer-row-card__avatar,
+.customer-row-card__identity h2,
+.customer-row-card__details > div:nth-child(2) dd,
+.customer-row-card__details > div:nth-child(3) dd {
+  text-transform: capitalize;
+}
+
+.customer-row-card__identity > div > span {
+  text-transform: uppercase;
+}
+
 .view-customers-list {
   display: grid;
   gap: 0.85rem;

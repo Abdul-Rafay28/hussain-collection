@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { apiFetch } from "../config/api";
 
 function ProtectedRoute({ children }) {
     const [authStatus, setAuthStatus] = useState("checking");
     const [authError, setAuthError] = useState("");
+    const [checkedPath, setCheckedPath] = useState("");
+    const location = useLocation();
     const navigate = useNavigate();
 
     useEffect(() => {
+        let isActive = true;
+
         const checkAuth = async () => {
             try {
                 const result = await apiFetch(
@@ -19,23 +23,37 @@ function ProtectedRoute({ children }) {
 
                 const res = await result.json();
 
+                if (!isActive) return;
+
                 if (result.ok && res.success) {
+                    setAuthError("");
                     setAuthStatus("authenticated");
                 } else {
                     setAuthError(res.message || "Your session has expired. Please log in again.");
                     setAuthStatus("unauthenticated");
                 }
             } catch (error) {
+                if (!isActive) return;
+
                 console.error("Authentication error:", error);
                 setAuthError("Unable to verify your session. Please log in again.");
                 setAuthStatus("unauthenticated");
+            } finally {
+                if (isActive) {
+                    setCheckedPath(location.pathname);
+                }
             }
         };
 
+        setAuthStatus("checking");
         checkAuth();
-    }, []);
 
-    if (authStatus === "checking") {
+        return () => {
+            isActive = false;
+        };
+    }, [location.pathname]);
+
+    if (authStatus === "checking" || checkedPath !== location.pathname) {
         return <p>Loading...</p>;
     }
 

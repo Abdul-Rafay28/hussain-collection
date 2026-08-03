@@ -304,7 +304,7 @@ function ViewSingleCustomer() {
                                 <span className="customer-profile-card__code">{data.customerCode}</span>
                             </div>
 
-                            <dl className="customer-profile-grid">
+                            <dl className={`customer-profile-grid${(data.address?.length || 0) > 28 ? ' customer-profile-grid--wide-address' : ''}`}>
                                 <div>
                                     <dt>Customer ID</dt>
                                     <dd>{data.customerCode}</dd>
