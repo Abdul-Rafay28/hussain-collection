@@ -5,7 +5,7 @@
   background:
     linear-gradient(135deg, rgba(7, 7, 7, 0.93), rgba(18, 10, 6, 0.83)),
     radial-gradient(circle at 88% 5%, rgba(249, 115, 22, 0.1), transparent 28rem),
-    url("/tailoring-workshop.png") center / cover fixed,
+    url("/tailoring-workshop.webp") center / cover fixed,
     #070707;
 }
 

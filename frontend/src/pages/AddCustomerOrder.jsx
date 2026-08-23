@@ -7,6 +7,18 @@ import ThemedDatePicker from '../components/ThemedDatePicker.jsx';
 import ThemedStatusSelect from '../components/ThemedStatusSelect.jsx';
 import { apiFetch } from '../config/api.js';
 
+const formatCustomerCodeInput = (value) => {
+    const uppercaseValue = String(value).toUpperCase();
+
+    if (!uppercaseValue) return '';
+    if (!uppercaseValue.startsWith('H')) return '';
+    if (uppercaseValue.length === 1) return 'H';
+    if (uppercaseValue[1] !== 'C') return 'H';
+
+    const numbers = uppercaseValue.slice(2).replace(/\D/g, '');
+    return `HC-${numbers}`;
+};
+
 function AddCustomerOrder() {
 
     const [error, setError] = useState('');
@@ -77,6 +89,10 @@ function AddCustomerOrder() {
 
         let finalValue = value;
 
+        if (name === "customerCode") {
+            finalValue = formatCustomerCodeInput(value);
+        }
+
         if (name === "phone") {
             finalValue = value.replace(/\D/g, "");
         }
@@ -87,6 +103,17 @@ function AddCustomerOrder() {
         }));
 
         setError("");
+    };
+
+    const handleCustomerCodeKeyDown = (e) => {
+        if (e.key !== 'Backspace' || customer.customerCode !== 'HC-') return;
+
+        e.preventDefault();
+        setCustomer((prev) => ({
+            ...prev,
+            customerCode: 'H',
+        }));
+        setError('');
     };
 
     const handleOrderAdd = (e) => {
@@ -299,7 +326,7 @@ function AddCustomerOrder() {
                         <div className="form-grid">
                             <label className="field">
                                 <span>Customer ID</span>
-                                <input name="customerCode" type="text" value={customer.customerCode} disabled={isCustomerCreated} onChange={handleCustomerAdd} placeholder="HC-1001" />
+                                <input name="customerCode" type="text" value={customer.customerCode} disabled={isCustomerCreated} onChange={handleCustomerAdd} onKeyDown={handleCustomerCodeKeyDown} placeholder="HC-1001" autoCapitalize="characters" spellCheck="false" />
                             </label>
                             <label className="field">
                                 <span>First Name</span>

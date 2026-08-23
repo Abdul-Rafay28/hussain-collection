@@ -1,21 +1,36 @@
 .view-customers-page {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
   padding: 0;
   color: var(--text-main);
+  background: #070707;
+  overflow-x: clip;
+}
+
+.view-customers-page::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  content: "";
   background:
     linear-gradient(135deg, rgba(7, 7, 7, 0.88), rgba(7, 7, 7, 0.72)),
     radial-gradient(circle at 14% 10%, rgba(249, 115, 22, 0.1), transparent 24rem),
     radial-gradient(circle at 88% 20%, rgba(217, 144, 47, 0.08), transparent 22rem),
-    url("/tailoring-workshop.png"),
+    url(/tailoring-workshop.webp),
     linear-gradient(145deg, #070707, #120b07 45%, #070707);
-  background-attachment: fixed;
   background-position: center;
   background-size: cover;
-  overflow-x: hidden;
+  backface-visibility: hidden;
+  contain: paint;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 .view-customers-shell {
+  position: relative;
+  z-index: 1;
   width: 100%;
   min-height: 100vh;
   margin: 0;
@@ -27,9 +42,8 @@
 }
 
 .view-customers-header {
-  position: sticky;
-  top: 0;
-  z-index: 200;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -38,12 +52,11 @@
   border: 1px solid rgba(249, 115, 22, 0.38);
   border-radius: 1rem;
   background:
-    linear-gradient(120deg, rgba(10, 10, 10, 0.84), rgba(31, 23, 18, 0.76)),
+    linear-gradient(120deg, rgba(10, 10, 10, 0.94), rgba(31, 23, 18, 0.9)),
     radial-gradient(circle at 12% 40%, rgba(249, 115, 22, 0.09), transparent 18rem);
   box-shadow:
     0 1.2rem 3rem rgba(0, 0, 0, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(14px);
 }
 
 .view-customers-header__controls {
@@ -201,12 +214,14 @@
   border: 1px solid rgba(255, 154, 61, 0.3);
   border-radius: 1rem;
   background:
-    linear-gradient(135deg, rgba(12, 12, 12, 0.86), rgba(31, 23, 18, 0.68)),
-    rgba(8, 8, 8, 0.72);
+    linear-gradient(135deg, rgba(12, 12, 12, 0.94), rgba(31, 23, 18, 0.88)),
+    rgba(8, 8, 8, 0.92);
   box-shadow:
     0 1rem 2.4rem rgba(0, 0, 0, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(12px);
+  content-visibility: auto;
+  contain: layout paint style;
+  contain-intrinsic-size: auto 6.5rem;
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease,

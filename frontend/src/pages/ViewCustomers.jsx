@@ -18,6 +18,11 @@ const formatDateOnly = (value) => {
     return `${Number(day)}-${monthName}-${year}`;
 };
 
+const formatDisplayName = (value) => String(value || '')
+    .trim()
+    .toLocaleLowerCase()
+    .replace(/(^|[\s'-])\p{L}/gu, (letter) => letter.toLocaleUpperCase());
+
 function ViewCustomers() {
     const [error, setError] = useState('')
     const [data, setData] = useState([]);
@@ -135,7 +140,7 @@ function ViewCustomers() {
                                         </span>
                                         <div>
                                             <h2>
-                                                {customer.firstName} {customer.lastName}
+                                                {formatDisplayName(`${customer.firstName || ''} ${customer.lastName || ''}`)}
                                             </h2>
                                             <span>{customer.customerCode}</span>
                                         </div>

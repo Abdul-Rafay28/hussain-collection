@@ -125,7 +125,7 @@ function CustomerSlip() {
 
           <aside className="customer-slip-computer-id">
             <h2>Customer ID</h2>
-            <strong>{displayValue(slipData.customer?.customerCode)}</strong>
+            <strong>{displayValue(slipData.customer?.customerCode).toUpperCase()}</strong>
           </aside>
         </section>
 

@@ -4,7 +4,7 @@
   color: var(--text-main);
   background:
     linear-gradient(90deg, rgba(7, 7, 7, 0.92), rgba(7, 7, 7, 0.78)),
-    url("/tailoring-workshop.png") center / cover;
+    url("/tailoring-workshop.webp") center / cover;
 }
 
 .add-order-shell {

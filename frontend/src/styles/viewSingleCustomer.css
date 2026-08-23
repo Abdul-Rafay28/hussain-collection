@@ -1,20 +1,35 @@
 .single-customer-page {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
   color: var(--text-main);
+  background: #070707;
+  overflow-x: clip;
+}
+
+.single-customer-page::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  content: "";
   background:
     linear-gradient(135deg, rgba(7, 7, 7, 0.9), rgba(7, 7, 7, 0.76)),
     radial-gradient(circle at 13% 8%, rgba(249, 115, 22, 0.1), transparent 24rem),
     radial-gradient(circle at 85% 18%, rgba(217, 144, 47, 0.08), transparent 22rem),
-    url("/tailoring-workshop.png"),
+    url("/tailoring-workshop.webp"),
     linear-gradient(145deg, #070707, #120b07 46%, #070707);
-  background-attachment: fixed;
   background-position: center;
   background-size: cover;
-  overflow-x: hidden;
+  backface-visibility: hidden;
+  contain: paint;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 .single-customer-shell {
+  position: relative;
+  z-index: 1;
   width: min(100%, 118rem);
   min-height: 100vh;
   margin: 0 auto;
@@ -141,12 +156,11 @@
   border: 1px solid rgba(249, 115, 22, 0.38);
   border-radius: 1rem;
   background:
-    linear-gradient(120deg, rgba(10, 10, 10, 0.84), rgba(31, 23, 18, 0.76)),
+    linear-gradient(120deg, rgba(10, 10, 10, 0.94), rgba(31, 23, 18, 0.9)),
     radial-gradient(circle at 12% 40%, rgba(249, 115, 22, 0.09), transparent 18rem);
   box-shadow:
     0 1.2rem 3rem rgba(0, 0, 0, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(14px);
 }
 
 .single-customer-header__brand {
@@ -242,12 +256,11 @@
   border: 1px solid rgba(255, 154, 61, 0.34);
   border-radius: 1rem;
   background:
-    linear-gradient(135deg, rgba(12, 12, 12, 0.86), rgba(31, 23, 18, 0.68)),
-    rgba(8, 8, 8, 0.74);
+    linear-gradient(135deg, rgba(12, 12, 12, 0.94), rgba(31, 23, 18, 0.88)),
+    rgba(8, 8, 8, 0.92);
   box-shadow:
     0 1.25rem 3rem rgba(0, 0, 0, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(12px);
 }
 
 .customer-profile-card__main {
@@ -427,12 +440,14 @@
   border: 1px solid rgba(255, 154, 61, 0.32);
   border-radius: 1rem;
   background:
-    linear-gradient(135deg, rgba(12, 12, 12, 0.88), rgba(31, 23, 18, 0.72)),
-    rgba(8, 8, 8, 0.76);
+    linear-gradient(135deg, rgba(12, 12, 12, 0.94), rgba(31, 23, 18, 0.88)),
+    rgba(8, 8, 8, 0.92);
   box-shadow:
     0 1rem 2.6rem rgba(0, 0, 0, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(12px);
+  content-visibility: auto;
+  contain: layout paint style;
+  contain-intrinsic-size: auto 42rem;
 }
 
 .single-order-card__top {
@@ -570,8 +585,7 @@
   border: 1px solid rgba(255, 154, 61, 0.28);
   border-radius: 1rem;
   color: var(--text-main);
-  background: rgba(7, 7, 7, 0.7);
-  backdrop-filter: blur(12px);
+  background: rgba(7, 7, 7, 0.9);
 }
 
 .single-customer-state strong {

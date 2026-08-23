@@ -18,6 +18,11 @@ const formatDateOnly = (value) => {
     return `${Number(day)}-${monthName}-${year}`;
 };
 
+const formatDisplayName = (value) => String(value || '')
+    .trim()
+    .toLocaleLowerCase()
+    .replace(/(^|[\s'-])\p{L}/gu, (letter) => letter.toLocaleUpperCase());
+
 function ViewSingleCustomer() {
 
     const [data, setData] = useState([]);
@@ -218,7 +223,7 @@ function ViewSingleCustomer() {
                                 Are you sure you want to permanently delete this customer and all related orders?
                             </h2>
                             <p id="delete-customer-description">
-                                {data.firstName} {data.lastName} and all {data.orders?.length || 0} related orders will be permanently deleted. This action cannot be undone.
+                                {formatDisplayName(`${data.firstName || ''} ${data.lastName || ''}`)} and all {data.orders?.length || 0} related orders will be permanently deleted. This action cannot be undone.
                             </p>
                         </div>
                         <footer className="delete-order-modal__actions">
@@ -299,7 +304,7 @@ function ViewSingleCustomer() {
                             <div className="customer-profile-card__main">
                                 <span className="customer-profile-card__label">Customer</span>
                                 <h2>
-                                    {data.firstName} {data.lastName}
+                                    {formatDisplayName(`${data.firstName || ''} ${data.lastName || ''}`)}
                                 </h2>
                                 <span className="customer-profile-card__code">{data.customerCode}</span>
                             </div>
