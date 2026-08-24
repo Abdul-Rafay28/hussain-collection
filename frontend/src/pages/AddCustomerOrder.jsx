@@ -8,14 +8,7 @@ import ThemedStatusSelect from '../components/ThemedStatusSelect.jsx';
 import { apiFetch } from '../config/api.js';
 
 const formatCustomerCodeInput = (value) => {
-    const uppercaseValue = String(value).toUpperCase();
-
-    if (!uppercaseValue) return '';
-    if (!uppercaseValue.startsWith('H')) return '';
-    if (uppercaseValue.length === 1) return 'H';
-    if (uppercaseValue[1] !== 'C') return 'H';
-
-    const numbers = uppercaseValue.slice(2).replace(/\D/g, '');
+    const numbers = String(value).replace(/^HC-/i, '').replace(/\D/g, '');
     return `HC-${numbers}`;
 };
 
@@ -41,7 +34,7 @@ function AddCustomerOrder() {
     }, [message]);
 
     const [customer, setCustomer] = useState({
-        customerCode: "",
+        customerCode: "HC-",
         firstName: "",
         lastName: "",
         phone: "",
@@ -106,14 +99,15 @@ function AddCustomerOrder() {
     };
 
     const handleCustomerCodeKeyDown = (e) => {
-        if (e.key !== 'Backspace' || customer.customerCode !== 'HC-') return;
+        const input = e.currentTarget;
+        const selectionStart = input.selectionStart ?? 0;
+        const selectionEnd = input.selectionEnd ?? selectionStart;
+        const editsPrefix =
+            (e.key === 'Backspace' && selectionStart <= 3) ||
+            (e.key === 'Delete' && selectionStart < 3) ||
+            (selectionStart !== selectionEnd && selectionStart < 3);
 
-        e.preventDefault();
-        setCustomer((prev) => ({
-            ...prev,
-            customerCode: 'H',
-        }));
-        setError('');
+        if (editsPrefix) e.preventDefault();
     };
 
     const handleOrderAdd = (e) => {

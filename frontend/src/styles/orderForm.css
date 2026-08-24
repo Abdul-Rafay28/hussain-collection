@@ -205,6 +205,10 @@
   white-space: nowrap;
 }
 
+.order-summary-strip__customer-name {
+  text-transform: capitalize;
+}
+
 .order-summary-strip dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -229,6 +233,10 @@
   font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.order-summary-strip__customer-code {
+  text-transform: uppercase;
 }
 
 .order-summary-strip__status {
@@ -302,7 +310,14 @@
   box-shadow:
     0 1rem 2.5rem rgba(0, 0, 0, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.025);
-  backdrop-filter: blur(12px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 34rem;
+  backdrop-filter: none;
+}
+
+.order-workspace-header,
+.order-summary-strip {
+  backdrop-filter: none;
 }
 
 .shared-order-section__heading {
@@ -566,4 +581,90 @@
   .shared-order-submit {
     width: 100%;
   }
+}
+
+/* Keep the shared Add New Order form readable when the light theme is active. */
+html[data-theme="light"] .order-workspace-page .shared-order-field > span {
+  color: #241913 !important;
+}
+
+html[data-theme="light"] .order-workspace-page .shared-order-field input,
+html[data-theme="light"] .order-workspace-page .shared-order-field select,
+html[data-theme="light"] .order-workspace-page .shared-order-field textarea,
+html[data-theme="light"] .order-workspace-page .themed-quantity input,
+html[data-theme="light"] .order-workspace-page .themed-status-select__control,
+html[data-theme="light"] .order-workspace-page .themed-date-picker__control {
+  color: #241913 !important;
+  border-color: rgba(220, 100, 16, 0.38) !important;
+  background: #fffefa !important;
+  color-scheme: light;
+}
+
+html[data-theme="light"] .order-workspace-page .shared-order-field input::placeholder,
+html[data-theme="light"] .order-workspace-page .shared-order-field textarea::placeholder,
+html[data-theme="light"] .order-workspace-page .themed-date-picker__placeholder {
+  color: #806d61 !important;
+  opacity: 1;
+}
+
+html[data-theme="light"] .order-workspace-page .themed-quantity__stepper,
+html[data-theme="light"] .order-workspace-page .themed-quantity__stepper button {
+  color: #b64f08 !important;
+  border-color: rgba(220, 100, 16, 0.45) !important;
+  background: #fff7ee !important;
+}
+
+html[data-theme="light"] .order-workspace-page .themed-quantity__stepper button:hover,
+html[data-theme="light"] .order-workspace-page .themed-quantity__stepper button:focus-visible {
+  color: #fff !important;
+  background: var(--orange) !important;
+}
+
+html[data-theme="light"] .order-workspace-page .themed-status-select__control,
+html[data-theme="light"] .order-workspace-page .themed-status-select__option,
+html[data-theme="light"] .order-workspace-page .themed-status-select__option span,
+html[data-theme="light"] .order-workspace-page .themed-date-picker__control,
+html[data-theme="light"] .order-workspace-page .themed-date-picker__control span {
+  color: #241913 !important;
+}
+
+html[data-theme="light"] .order-workspace-page .themed-status-select__menu,
+html[data-theme="light"] .order-workspace-page .themed-date-picker__popup {
+  color: #241913 !important;
+  border-color: rgba(220, 100, 16, 0.45) !important;
+  background: #fffefa !important;
+  box-shadow: 0 14px 30px rgba(72, 43, 27, 0.16) !important;
+}
+
+html[data-theme="light"] .order-workspace-page .themed-status-select__option:hover,
+html[data-theme="light"] .order-workspace-page .themed-status-select__option:focus-visible,
+html[data-theme="light"] .order-workspace-page .themed-status-select__option.is-selected,
+html[data-theme="light"] .order-workspace-page .themed-status-select__option.is-selected span {
+  color: #fff !important;
+  background: var(--orange) !important;
+}
+
+html[data-theme="light"] .order-workspace-page .themed-date-picker__icon,
+html[data-theme="light"] .order-workspace-page .themed-date-picker__icon::before {
+  border-color: #241913 !important;
+}
+
+html[data-theme="light"] .order-workspace-page .themed-date-picker__icon::after {
+  background: #241913 !important;
+  box-shadow: 0.55rem 0 #241913 !important;
+}
+
+html[data-theme="light"] .order-workspace-page .shared-order-payment-note,
+html[data-theme="light"] .order-workspace-page .shared-order-section__heading p {
+  color: #6f5e53 !important;
+}
+
+html[data-theme="light"] .order-workspace-page .shared-order-form__footer {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .order-workspace-page .shared-order-submit--secondary {
+  color: #241913 !important;
+  background: #fff7ee !important;
 }

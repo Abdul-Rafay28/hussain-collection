@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/hussain-logo-v2.svg" />
     <title>Hussain Collection | Tailoring Management Software</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('hussain-software-theme');
+          document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+          document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      }());
+    </script>
   </head>
   <body>
     <div id="root"></div>

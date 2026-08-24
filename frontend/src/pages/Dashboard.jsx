@@ -15,6 +15,7 @@ import {
 } from 'react-icons/lu';
 import '../styles/orderForm.css';
 import { apiFetch } from '../config/api.js';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 const MONTH_LABELS = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -468,16 +469,19 @@ function Dashboard() {
                 <p>Tailoring Management Portal</p>
               </div>
 
-              <aside className='dashboard-datetime' aria-label='Current date and time'>
-                <LuCalendarDays className='dashboard-datetime__calendar' aria-hidden='true' />
-                <span className='dashboard-datetime__date'>
-                  <strong>{currentDay}</strong>
-                  <small>{currentDate}</small>
-                </span>
-                <span className='dashboard-datetime__divider' aria-hidden='true' />
-                <LuClock3 className='dashboard-datetime__clock' aria-hidden='true' />
-                <span className='dashboard-datetime__time'>{currentTime}</span>
-              </aside>
+              <div className='dashboard-topbar__tools'>
+                <ThemeToggle compact />
+                <aside className='dashboard-datetime' aria-label='Current date and time'>
+                  <LuCalendarDays className='dashboard-datetime__calendar' aria-hidden='true' />
+                  <span className='dashboard-datetime__date'>
+                    <strong>{currentDay}</strong>
+                    <small>{currentDate}</small>
+                  </span>
+                  <span className='dashboard-datetime__divider' aria-hidden='true' />
+                  <LuClock3 className='dashboard-datetime__clock' aria-hidden='true' />
+                  <span className='dashboard-datetime__time'>{currentTime}</span>
+                </aside>
+              </div>
             </header>
 
             <section className='dashboard-stats' aria-label='Order and customer totals'>

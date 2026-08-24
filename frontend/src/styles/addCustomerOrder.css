@@ -200,7 +200,7 @@
   grid-column: 1 / -1;
 }
 
-.field span {
+.field > span {
   color: rgba(255, 247, 238, 0.88);
   font-size: 0.84rem;
   font-weight: 700;
@@ -364,4 +364,95 @@
     position: static;
     display: grid;
   }
+}
+
+/* Light theme readability for the Add Customer / Order workspace. */
+html[data-theme="light"] .add-order-page .field > span {
+  color: #241913 !important;
+}
+
+html[data-theme="light"] .add-order-page .field input,
+html[data-theme="light"] .add-order-page .field textarea {
+  color: #241913 !important;
+}
+
+html[data-theme="light"] .add-order-page .field input::placeholder,
+html[data-theme="light"] .add-order-page .field textarea::placeholder {
+  color: #806d61 !important;
+  opacity: 1;
+}
+
+html[data-theme="light"] .add-order-page .themed-quantity__stepper,
+html[data-theme="light"] .add-order-page .themed-quantity__stepper button {
+  color: #b64f08 !important;
+  border-color: rgba(220, 100, 16, 0.45) !important;
+  background: #fff7ee !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-quantity__stepper button:hover,
+html[data-theme="light"] .add-order-page .themed-quantity__stepper button:focus-visible {
+  color: #fff !important;
+  background: var(--orange) !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-status-select__control,
+html[data-theme="light"] .add-order-page .themed-status-select__option,
+html[data-theme="light"] .add-order-page .themed-status-select__option span {
+  color: #241913 !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-status-select__control {
+  background: #fffefa !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-status-select__menu {
+  border-color: rgba(220, 100, 16, 0.45) !important;
+  background: #fffefa !important;
+  box-shadow: 0 14px 30px rgba(72, 43, 27, 0.16) !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-status-select__option:hover,
+html[data-theme="light"] .add-order-page .themed-status-select__option:focus-visible,
+html[data-theme="light"] .add-order-page .themed-status-select__option.is-selected,
+html[data-theme="light"] .add-order-page .themed-status-select__option.is-selected span {
+  color: #fff !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-status-select__option:hover,
+html[data-theme="light"] .add-order-page .themed-status-select__option:focus-visible {
+  background: rgba(249, 115, 22, 0.88) !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-date-picker__control,
+html[data-theme="light"] .add-order-page .themed-date-picker__control span {
+  color: #241913 !important;
+  background: #fffefa !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-date-picker__placeholder {
+  color: #806d61 !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-date-picker__icon,
+html[data-theme="light"] .add-order-page .themed-date-picker__icon::before {
+  border-color: #241913 !important;
+}
+
+html[data-theme="light"] .add-order-page .themed-date-picker__icon::after {
+  background: #241913 !important;
+  box-shadow: 0.55rem 0 #241913 !important;
+}
+
+html[data-theme="light"] .add-order-page .payment-note {
+  color: #6f5e53 !important;
+}
+
+html[data-theme="light"] .add-order-page .add-order-actions {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .add-order-page .add-order-button--secondary {
+  color: #241913 !important;
+  background: #fff7ee !important;
 }

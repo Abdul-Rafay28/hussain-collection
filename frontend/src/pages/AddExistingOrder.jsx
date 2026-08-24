@@ -245,12 +245,16 @@ function AddExistingOrder() {
             <section className="order-summary-strip" aria-label="Customer summary">
               <div className="order-summary-strip__title">
                 <span>Existing Customer</span>
-                <strong>{customer.firstName} {customer.lastName}</strong>
+                <strong className="order-summary-strip__customer-name">
+                  {customer.firstName} {customer.lastName}
+                </strong>
               </div>
               <dl>
                 <div>
                   <dt>Customer ID</dt>
-                  <dd>{customer.customerCode}</dd>
+                  <dd className="order-summary-strip__customer-code">
+                    {customer.customerCode}
+                  </dd>
                 </div>
                 <div>
                   <dt>Phone</dt>

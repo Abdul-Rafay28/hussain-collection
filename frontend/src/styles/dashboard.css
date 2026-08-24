@@ -39,6 +39,9 @@
     inset 0 0 7rem rgba(0, 0, 0, 0.28);
   scrollbar-color: rgba(243, 106, 10, 0.5) transparent;
   scrollbar-width: thin;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .dashboard-content {
@@ -213,6 +216,7 @@
 .dashboard-stat-card__body p {
   color: rgba(255, 248, 240, 0.86);
   font-size: 0.92rem;
+  font-weight: 700;
 }
 
 .dashboard-stat-card__body strong {
@@ -474,7 +478,7 @@
 }
 
 .dashboard-orders-table tbody tr {
-  transition: background 160ms ease;
+  transition: none;
 }
 
 .dashboard-orders-table tbody tr:hover {
