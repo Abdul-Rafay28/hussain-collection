@@ -23,6 +23,16 @@ const displayValue = (value) => (
   value === null || value === undefined ? '' : String(value)
 );
 
+const formatCustomerName = (...nameParts) => (
+  nameParts
+    .map(displayValue)
+    .join(' ')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLocaleLowerCase()
+    .replace(/(^|[\s'-])\p{L}/gu, (letter) => letter.toLocaleUpperCase())
+);
+
 const formatSlipDate = (value) => {
   if (!value) return '';
 
@@ -120,7 +130,7 @@ function KarigarSlip() {
         <section className="karigar-slip-customer" aria-label="Customer information">
           <div className="karigar-slip-field karigar-slip-field--name">
             <span>Customer Name : </span>
-            <strong>{displayValue(customer.firstName)} {displayValue(customer.lastName)}</strong>
+            <strong>{formatCustomerName(customer.firstName, customer.lastName)}</strong>
           </div>
           <div className="karigar-slip-field karigar-slip-field--booking">
             <span>Booking Date : </span>
